@@ -1,0 +1,1810 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recipe Page - HTML Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+        }
+
+        h1 {
+            color: #2c1810;
+            margin-bottom: 10px;
+            border-bottom: 4px solid #d97757;
+            padding-bottom: 15px;
+            font-size: 2.2em;
+        }
+
+        h2 {
+            color: #2c1810;
+            margin-top: 35px;
+            margin-bottom: 20px;
+            font-size: 1.7em;
+            border-left: 5px solid #d97757;
+            padding-left: 15px;
+        }
+
+        h3 {
+            color: #7a4f35;
+            margin-top: 25px;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        .intro {
+            background: linear-gradient(135deg, #fef5f1 0%, #fde8e1 100%);
+            padding: 25px;
+            border-left: 5px solid #d97757;
+            margin-bottom: 30px;
+            border-radius: 6px;
+            box-shadow: 0 2px 8px rgba(217,119,87,0.1);
+        }
+
+        .intro p {
+            font-size: 1.05em;
+            margin-bottom: 10px;
+        }
+
+        .section {
+            margin-bottom: 35px;
+        }
+
+        .code-block {
+            background-color: #2d2d2d;
+            color: #f8f8f2;
+            padding: 18px;
+            border-radius: 6px;
+            overflow-x: auto;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            line-height: 1.7;
+            border-left: 4px solid #d97757;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        .important {
+            background-color: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 18px;
+            border-radius: 6px;
+            margin: 15px 0;
+            font-weight: 500;
+            box-shadow: 0 2px 8px rgba(255,193,7,0.1);
+        }
+
+        .tip {
+            background-color: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 18px;
+            border-radius: 6px;
+            margin: 15px 0;
+            box-shadow: 0 2px 8px rgba(40,167,69,0.1);
+        }
+
+        .step {
+            background: linear-gradient(135deg, #f0f8ff 0%, #e6f2ff 100%);
+            padding: 25px;
+            margin: 25px 0;
+            border-left: 5px solid #5a7fb8;
+            border-radius: 6px;
+            box-shadow: 0 2px 8px rgba(90,127,184,0.1);
+        }
+
+        .step h3 {
+            color: #2c3e50;
+            margin-top: 0;
+            font-size: 1.25em;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 14px;
+            text-align: left;
+        }
+
+        th {
+            background: linear-gradient(135deg, #d97757 0%, #c2634a 100%);
+            color: white;
+            font-weight: bold;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        ol, ul {
+            margin-left: 25px;
+            margin-bottom: 15px;
+        }
+
+        li {
+            margin-bottom: 10px;
+        }
+
+        pre {
+            background-color: #2d2d2d;
+            color: #f8f8f2;
+            padding: 18px;
+            border-radius: 6px;
+            overflow-x: auto;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85em;
+            line-height: 1.7;
+            border-left: 4px solid #d97757;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        .checklist {
+            list-style-type: none;
+        }
+
+        .checklist li:before {
+            content: "✓ ";
+            color: #28a745;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        strong {
+            color: #2c1810;
+        }
+
+        a {
+            color: #d97757;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .footer {
+            margin-top: 40px;
+            padding-top: 25px;
+            border-top: 2px solid #d97757;
+            text-align: center;
+            color: #666;
+        }
+
+        .highlight {
+            background-color: #fff3cd;
+            padding: 3px 8px;
+            border-radius: 3px;
+            font-weight: 500;
+        }
+
+        hr {
+            margin: 25px 0;
+            border: none;
+            border-top: 2px solid #d97757;
+            opacity: 0.3;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <h1>🍳 Recipe Page - HTML Only Guide</h1>
+
+        <div class="intro">
+            <p><strong>Welcome!</strong> In this guide, you will learn how to write the <strong>HTML code</strong> for a recipe page. This is the FIRST step - you will learn to build the structure and content using HTML only. Styling (colors, spacing, fonts) comes later!</p>
+        </div>
+
+        <h2>1. What is HTML?</h2>
+        <p>HTML stands for <strong>HyperText Markup Language</strong>. It is used to create the <strong>structure</strong> and <strong>content</strong> of a web page. HTML tells the browser: "This is a heading", "This is a paragraph", "This is an image", etc.</p>
+
+        <p>Think of HTML as the <strong>skeleton</strong> of a web page.</p>
+
+        <h2>2. Understanding the Project Folder</h2>
+        <p>Before you start coding, look at the folder structure:</p>
+
+        <pre>
+recipe-page-main/
+├── recipe.html             ← This is where you write your HTML
+├── style-guide.md          ← Reference for colors and fonts (for later)
+├── STUDENT_GUIDE.html      ← This guide!
+│
+├── assets/                 
+│   ├── images/
+│   │   └── image-omelette.jpeg  ← The recipe image
+│   │
+│   └── fonts/              ← Font files (for later styling)
+│
+└── design/                 
+    ├── mobile-design.jpg   ← What your page should look like
+    └── desktop-design.jpg
+        </pre>
+
+        <p><strong>Right now, you only need to focus on:</strong></p>
+        <ul>
+            <li><span class="highlight">recipe.html</span> - Write your HTML here</li>
+            <li><span class="highlight">assets/images/image-omelette.jpeg</span> - Link this image in your HTML</li>
+            <li><span class="highlight">design/ folder</span> - Look at what the page should contain</li>
+        </ul>
+
+        <h2>3. Basic HTML Structure</h2>
+        <p>Every HTML page starts with the same structure. Copy this into your <strong>recipe.html</strong> file:</p>
+
+        <pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Recipe - Simple Omelette&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+    &lt;!-- All your recipe content goes here --&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+
+        <div class="tip">
+            <strong>What does each line do?</strong>
+            <ul>
+                <li><span class="highlight">&lt;!DOCTYPE html&gt;</span> - Tells the browser this is an HTML5 page</li>
+                <li><span class="highlight">&lt;html&gt;</span> - The starting tag for the entire page</li>
+                <li><span class="highlight">&lt;head&gt;</span> - Information ABOUT the page (not visible)</li>
+                <li><span class="highlight">&lt;title&gt;</span> - What appears in the browser tab</li>
+                <li><span class="highlight">&lt;body&gt;</span> - Everything visible on the page goes here</li>
+            </ul>
+        </div>
+
+        <h2>4. HTML Elements You Will Use</h2>
+        <p>Here are the main HTML elements you need to know:</p>
+
+        <table border="1">
+            <tr>
+                <th>Element</th>
+                <th>What It Does</th>
+                <th>Example</th>
+            </tr>
+            <tr>
+                <td>&lt;h1&gt; to &lt;h6&gt;</td>
+                <td>Headings (h1 is biggest, h6 is smallest)</td>
+                <td>&lt;h1&gt;Recipe Title&lt;/h1&gt;</td>
+            </tr>
+            <tr>
+                <td>&lt;p&gt;</td>
+                <td>Paragraph of text</td>
+                <td>&lt;p&gt;This is text about the recipe&lt;/p&gt;</td>
+            </tr>
+            <tr>
+                <td>&lt;img&gt;</td>
+                <td>Display an image</td>
+                <td>&lt;img src="/assets/images/image-omelette.jpeg" alt="omelette"&gt;</td>
+            </tr>
+            <tr>
+                <td>&lt;ul&gt; &lt;li&gt;</td>
+                <td>Bullet point list</td>
+                <td>&lt;ul&gt;&lt;li&gt;Item 1&lt;/li&gt;&lt;/ul&gt;</td>
+            </tr>
+            <tr>
+                <td>&lt;ol&gt; &lt;li&gt;</td>
+                <td>Numbered list (like steps)</td>
+                <td>&lt;ol&gt;&lt;li&gt;Step 1&lt;/li&gt;&lt;/ol&gt;</td>
+            </tr>
+            <tr>
+                <td>&lt;section&gt;</td>
+                <td>Groups content into sections</td>
+                <td>&lt;section&gt;...&lt;/section&gt;</td>
+            </tr>
+            <tr>
+                <td>&lt;header&gt;</td>
+                <td>Top part of page (usually image)</td>
+                <td>&lt;header&gt;...&lt;/header&gt;</td>
+            </tr>
+            <tr>
+                <td>&lt;strong&gt;</td>
+                <td>Make text bold</td>
+                <td>&lt;strong&gt;Bold text&lt;/strong&gt;</td>
+            </tr>
+            <tr>
+                <td>&lt;table&gt;</td>
+                <td>Create a table (for nutrition info)</td>
+                <td>&lt;table&gt;&lt;tr&gt;&lt;td&gt;...&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;</td>
+            </tr>
+        </table>
+
+        <h2>5. Step-by-Step: Build Your Recipe Page</h2>
+
+        <div class="step">
+            <h3>STEP 1: Look at the Design</h3>
+            <p>Open the files in the <span class="highlight">design/</span> folder. Look at the image and identify:</p>
+            <ul>
+                <li>The image at the top</li>
+                <li>The recipe title</li>
+                <li>The description below the title</li>
+                <li>Preparation time section (Total, Preparation, Cooking)</li>
+                <li>Ingredients section (list of items)</li>
+                <li>Instructions section (numbered steps)</li>
+                <li>Any other sections (like nutrition info)</li>
+            </ul>
+        </div>
+
+        <div class="step">
+            <h3>STEP 2: Add the Recipe Image</h3>
+            <p>After the opening <span class="highlight">&lt;body&gt;</span> tag, add the recipe image:</p>
+            <pre>&lt;body&gt;
+    &lt;img src="/assets/images/image-omelette.jpeg" alt="Simple omelette on a plate"&gt;
+
+&lt;/body&gt;</pre>
+            <div class="tip">
+                <strong>Important:</strong> Always write an <span class="highlight">alt</span> description! This helps people who cannot see images understand what it is.
+            </div>
+        </div>
+
+        <div class="step">
+            <h3>STEP 3: Add the Recipe Title</h3>
+            <p>Add the main recipe title using <span class="highlight">&lt;h1&gt;</span>:</p>
+            <pre>&lt;h1&gt;Simple Omelette Recipe&lt;/h1&gt;</pre>
+            <p><strong>Note:</strong> Use <span class="highlight">&lt;h1&gt;</span> only ONCE per page (this is the main title). Use <span class="highlight">&lt;h2&gt;</span> or <span class="highlight">&lt;h3&gt;</span> for smaller section headings.</p>
+        </div>
+
+        <div class="step">
+            <h3>STEP 4: Add the Recipe Description</h3>
+            <p>Add a paragraph describing the recipe:</p>
+            <pre>&lt;p&gt;An easy and quick dish, perfect for any meal. This classic omelette combines beaten eggs cooked to perfection, optionally filled with your choice of cheese, vegetables, or meats.&lt;/p&gt;</pre>
+        </div>
+
+        <div class="step">
+            <h3>STEP 5: Add Preparation Time Section</h3>
+            <p>Create a section for preparation times. Use <span class="highlight">&lt;section&gt;</span> to group related content:</p>
+            <pre>&lt;section&gt;
+    &lt;h2&gt;Preparation Time&lt;/h2&gt;
+    &lt;ul&gt;
+        &lt;li&gt;&lt;strong&gt;Total:&lt;/strong&gt; Approximately 10 minutes&lt;/li&gt;
+        &lt;li&gt;&lt;strong&gt;Preparation:&lt;/strong&gt; 5 minutes&lt;/li&gt;
+        &lt;li&gt;&lt;strong&gt;Cooking:&lt;/strong&gt; 5 minutes&lt;/li&gt;
+    &lt;/ul&gt;
+&lt;/section&gt;</pre>
+            <div class="tip">
+                <strong>What's happening here?</strong>
+                <ul>
+                    <li><span class="highlight">&lt;section&gt;</span> groups the timing info together</li>
+                    <li><span class="highlight">&lt;h2&gt;</span> is the section heading</li>
+                    <li><span class="highlight">&lt;ul&gt;</span> creates a bullet list</li>
+                    <li><span class="highlight">&lt;li&gt;</span> is each item in the list</li>
+                    <li><span class="highlight">&lt;strong&gt;</span> makes "Total:", "Preparation:", etc. bold</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="step">
+            <h3>STEP 6: Add Ingredients Section</h3>
+            <p>Create an ingredients section with a list:</p>
+            <pre>&lt;section&gt;
+    &lt;h2&gt;Ingredients&lt;/h2&gt;
+    &lt;ul&gt;
+        &lt;li&gt;2 large eggs&lt;/li&gt;
+        &lt;li&gt;Butter&lt;/li&gt;
+        &lt;li&gt;Salt and pepper to taste&lt;/li&gt;
+        &lt;li&gt;Optional fillings: cheese, ham, mushrooms&lt;/li&gt;
+    &lt;/ul&gt;
+&lt;/section&gt;</pre>
+            <p><strong>Note:</strong> Look at the design to see what ingredients YOUR recipe lists, and copy them exactly.</p>
+        </div>
+
+        <div class="step">
+            <h3>STEP 7: Add Instructions Section</h3>
+            <p>Create an instructions section with a <strong>numbered</strong> list using <span class="highlight">&lt;ol&gt;</span>:</p>
+            <pre>&lt;section&gt;
+    &lt;h2&gt;Instructions&lt;/h2&gt;
+    &lt;ol&gt;
+        &lt;li&gt;Beat the eggs in a bowl with salt and pepper.&lt;/li&gt;
+        &lt;li&gt;Heat butter in a pan over medium heat.&lt;/li&gt;
+        &lt;li&gt;Pour the beaten eggs into the pan.&lt;/li&gt;
+        &lt;li&gt;As the eggs set, gently push them to the center, tilting the pan so uncooked egg flows to the edges.&lt;/li&gt;
+        &lt;li&gt;When the eggs are mostly set but still slightly wet on top, add your fillings if desired.&lt;/li&gt;
+        &lt;li&gt;Fold the omelette in half and slide onto a plate.&lt;/li&gt;
+    &lt;/ol&gt;
+&lt;/section&gt;</pre>
+            <div class="important">
+                <strong>Key Difference:</strong> Use <span class="highlight">&lt;ol&gt;</span> (ordered list) for steps that need to be in order. Use <span class="highlight">&lt;ul&gt;</span> (unordered list) for items that can be in any order.
+            </div>
+        </div>
+
+        <div class="step">
+            <h3>STEP 8: (Optional) Add Nutrition Information Table</h3>
+            <p>If your design shows nutrition info, create a table:</p>
+            <pre>&lt;section&gt;
+    &lt;h2&gt;Nutrition Information&lt;/h2&gt;
+    &lt;table&gt;
+        &lt;tr&gt;
+            &lt;th&gt;Nutrient&lt;/th&gt;
+            &lt;th&gt;Amount per Serving&lt;/th&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+            &lt;td&gt;Calories&lt;/td&gt;
+            &lt;td&gt;277 kcal&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+            &lt;td&gt;Carbs&lt;/td&gt;
+            &lt;td&gt;0g&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+            &lt;td&gt;Protein&lt;/td&gt;
+            &lt;td&gt;20g&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+            &lt;td&gt;Fat&lt;/td&gt;
+            &lt;td&gt;22g&lt;/td&gt;
+        &lt;/tr&gt;
+    &lt;/table&gt;
+&lt;/section&gt;</pre>
+            <div class="tip">
+                <strong>Table breakdown:</strong>
+                <ul>
+                    <li><span class="highlight">&lt;table&gt;</span> - Creates the table</li>
+                    <li><span class="highlight">&lt;tr&gt;</span> - Table row</li>
+                    <li><span class="highlight">&lt;th&gt;</span> - Table header (bold column names)</li>
+                    <li><span class="highlight">&lt;td&gt;</span> - Table data (regular cells)</li>
+                </ul>
+            </div>
+        </div>
+
+        <h2>6. Complete HTML Example</h2>
+        <p>Here is what your complete HTML might look like:</p>
+        <pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Recipe - Simple Omelette&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+    &lt;img src="/assets/images/image-omelette.jpeg" alt="Simple omelette on a plate"&gt;
+
+    &lt;h1&gt;Simple Omelette Recipe&lt;/h1&gt;
+
+    &lt;p&gt;An easy and quick dish, perfect for any meal. This classic omelette combines beaten eggs cooked to perfection, optionally filled with your choice of cheese, vegetables, or meats.&lt;/p&gt;
+
+    &lt;section&gt;
+        &lt;h2&gt;Preparation Time&lt;/h2&gt;
+        &lt;ul&gt;
+            &lt;li&gt;&lt;strong&gt;Total:&lt;/strong&gt; Approximately 10 minutes&lt;/li&gt;
+            &lt;li&gt;&lt;strong&gt;Preparation:&lt;/strong&gt; 5 minutes&lt;/li&gt;
+            &lt;li&gt;&lt;strong&gt;Cooking:&lt;/strong&gt; 5 minutes&lt;/li&gt;
+        &lt;/ul&gt;
+    &lt;/section&gt;
+
+    &lt;section&gt;
+        &lt;h2&gt;Ingredients&lt;/h2&gt;
+        &lt;ul&gt;
+            &lt;li&gt;2 large eggs&lt;/li&gt;
+            &lt;li&gt;Butter&lt;/li&gt;
+            &lt;li&gt;Salt and pepper to taste&lt;/li&gt;
+        &lt;/ul&gt;
+    &lt;/section&gt;
+
+    &lt;section&gt;
+        &lt;h2&gt;Instructions&lt;/h2&gt;
+        &lt;ol&gt;
+            &lt;li&gt;Beat the eggs in a bowl with salt and pepper.&lt;/li&gt;
+            &lt;li&gt;Heat butter in a pan over medium heat.&lt;/li&gt;
+            &lt;li&gt;Pour the beaten eggs into the pan.&lt;/li&gt;
+            &lt;li&gt;Fold the omelette in half and slide onto a plate.&lt;/li&gt;
+        &lt;/ol&gt;
+    &lt;/section&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+
+        <h2>7. Common HTML Mistakes to Avoid</h2>
+
+        <h3>Mistake 1: Forgetting to Close Tags</h3>
+        <p><strong>Wrong:</strong></p>
+        <pre>&lt;h1&gt;Recipe Title
+&lt;p&gt;Some text&lt;/p&gt;</pre>
+        <p><strong>Correct:</strong></p>
+        <pre>&lt;h1&gt;Recipe Title&lt;/h1&gt;
+&lt;p&gt;Some text&lt;/p&gt;</pre>
+
+        <h3>Mistake 2: Wrong Image Path</h3>
+        <p><strong>Wrong:</strong></p>
+        <pre>&lt;img src="assets/images/image-omelette.jpeg" alt="omelette"&gt;</pre>
+        <p><strong>Correct (with forward slash):</strong></p>
+        <pre>&lt;img src="/assets/images/image-omelette.jpeg" alt="omelette"&gt;</pre>
+
+        <h3>Mistake 3: Missing Alt Text on Images</h3>
+        <p><strong>Wrong:</strong></p>
+        <pre>&lt;img src="/assets/images/image-omelette.jpeg"&gt;</pre>
+        <p><strong>Correct:</strong></p>
+        <pre>&lt;img src="/assets/images/image-omelette.jpeg" alt="A fluffy omelette served on a white plate"&gt;</pre>
+
+        <h3>Mistake 4: Using Wrong List Type</h3>
+        <p><strong>Wrong (using &lt;ul&gt; for steps):</strong></p>
+        <pre>&lt;ul&gt;
+    &lt;li&gt;Step 1: Beat eggs&lt;/li&gt;
+    &lt;li&gt;Step 2: Heat pan&lt;/li&gt;
+&lt;/ul&gt;</pre>
+        <p><strong>Correct (using &lt;ol&gt; for steps):</strong></p>
+        <pre>&lt;ol&gt;
+    &lt;li&gt;Beat eggs&lt;/li&gt;
+    &lt;li&gt;Heat pan&lt;/li&gt;
+&lt;/ol&gt;</pre>
+
+        <h2>8. How to Test Your HTML</h2>
+        <ol>
+            <li>Open your <span class="highlight">recipe.html</span> file in a web browser</li>
+            <li>You should see:
+                <ul>
+                    <li>The omelette image at the top</li>
+                    <li>The recipe title</li>
+                    <li>The description paragraph</li>
+                    <li>All the sections with their content</li>
+                    <li>Bullets for ingredients</li>
+                    <li>Numbers for steps</li>
+                </ul>
+            </li>
+            <li>Right-click and choose "View Page Source" to see your HTML</li>
+            <li>Check for errors - red underlines in your editor show mistakes</li>
+        </ol>
+
+        <div class="important">
+            <strong>Pro Tip:</strong> Use the browser's "Inspect" tool (right-click → Inspect) to see your HTML structure and find mistakes. When you see the page doesn't look right, inspect it to understand how the HTML is structured.
+        </div>
+
+        <h2>9. Checklist Before You Move On</h2>
+
+        <ul class="checklist">
+            <li>The page displays the recipe image</li>
+            <li>The recipe title shows at the top</li>
+            <li>All text content displays (description, ingredients, steps)</li>
+            <li>Ingredients appear as a bullet list</li>
+            <li>Instructions appear as a numbered list</li>
+            <li>All images have alt text descriptions</li>
+            <li>Image path is correct (starts with /assets/)</li>
+            <li>No red error underlines in your HTML editor</li>
+            <li>HTML file opens correctly in your browser</li>
+            <li>All HTML tags are properly closed</li>
+        </ul>
+
+        <h2>10. What Comes Next?</h2>
+
+        <p>Once your HTML is complete and working, you will move to the next step: <strong>CSS Styling</strong>. That is when you will:</p>
+        <ul>
+            <li>Add colors from the style-guide.md</li>
+            <li>Choose fonts and text sizes</li>
+            <li>Add spacing (margins and padding)</li>
+            <li>Make it look beautiful!</li>
+        </ul>
+
+        <p><strong>For now, focus ONLY on getting the HTML structure correct!</strong></p>
+
+        <hr>
+
+        <div class="footer">
+            <p><strong>Remember:</strong> HTML is about STRUCTURE and CONTENT. Don't worry about how it looks. Right now, it is okay if the page looks plain and simple!</p>
+            <p style="margin-top: 15px;"><strong>Your goal:</strong> Create an HTML file that has all the recipe content in the correct order.</p>
+            <p style="font-weight: bold; color: #d97757; margin-top: 15px;">You've got this! 🚀</p>
+        </div>
+
+    </div>
+</body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recipe Page - Student Guide</title>
+</head>
+<body>
+
+<h1>Recipe Page - Complete Student Guide</h1>
+
+<h2>Project Overview</h2>
+<p>Welcome! In this project, you will build a <strong>Recipe Page</strong> using HTML and CSS. This is a Frontend Mentor challenge that will help you practice structuring semantic HTML and creating responsive, visually appealing layouts. You will be given a design to follow and assets to use.</p>
+
+<h2>1. Understanding the Project</h2>
+<p>Your task is to:</p>
+<ul>
+    <li>Create an HTML file that displays a recipe page</li>
+    <li>Style it with CSS to match the design provided</li>
+    <li>Make it responsive for different screen sizes (mobile: 375px, desktop: 1440px)</li>
+    <li>Use the provided assets (images, fonts) from the project folder</li>
+</ul>
+
+<p><strong>What You Will Learn:</strong></p>
+<ul>
+    <li>Semantic HTML structure</li>
+    <li>CSS Flexbox and Grid layouts</li>
+    <li>Responsive design principles</li>
+    <li>Working with web fonts</li>
+    <li>Color theory and design implementation</li>
+</ul>
+
+<h2>2. Understanding the Folder Structure</h2>
+<p>Before you start coding, it's important to understand where all the project files are located:</p>
+
+<pre>
+recipe-page-main/
+├── index.html              # Starting template (optional)
+├── recipe.html             # Main file - your recipe page
+├── style-guide.md          # Colors, fonts, sizes reference
+├── STUDENT_GUIDE.html      # This guide!
+│
+├── assets/                 # All images and fonts
+│   ├── images/
+│   │   ├── image-omelette.jpeg
+│   │   └── (other recipe images)
+│   │
+│   └── fonts/
+│       ├── outfit/         # Sans-serif font family
+│       │   └── [font files]
+│       │
+│       └── young-serif/    # Serif font family
+│           └── [font files]
+│
+└── design/                 # Design mockups to follow
+    ├── mobile-design.jpg
+    └── desktop-design.jpg
+</pre>
+
+<h3>What Each Folder Contains:</h3>
+
+<table border="1">
+    <tr>
+        <th>Folder/File</th>
+        <th>Purpose</th>
+        <th>What You Do With It</th>
+    </tr>
+    <tr>
+        <td><strong>assets/images/</strong></td>
+        <td>All recipe images (omelette, etc.)</td>
+        <td>Link these in your HTML using &lt;img&gt; tags</td>
+    </tr>
+    <tr>
+        <td><strong>assets/fonts/</strong></td>
+        <td>Custom font files (Outfit, Young Serif)</td>
+        <td>Load these in your CSS using @font-face</td>
+    </tr>
+    <tr>
+        <td><strong>design/</strong></td>
+        <td>JPG mockups of the final design</td>
+        <td>Reference these to see what your page should look like</td>
+    </tr>
+    <tr>
+        <td><strong>style-guide.md</strong></td>
+        <td>Colors, fonts, and sizing specifications</td>
+        <td>Use these values directly in your CSS</td>
+    </tr>
+</table>
+
+<h2>3. Design Specifications</h2>
+
+<h3>Responsive Breakpoints</h3>
+<p>Your design must work responsively. Here are the key screen sizes:</p>
+<ul>
+    <li><strong>Mobile:</strong> 375px width</li>
+    <li><strong>Desktop:</strong> 1440px width</li>
+    <li><strong>Test full range:</strong> 320px to large screens for accessibility</li>
+</ul>
+
+<h3>Color Palette</h3>
+<p>Use these exact colors from the style guide:</p>
+<ul>
+    <li><strong>White:</strong> hsl(0, 0%, 100%)</li>
+    <li><strong>Stone 100:</strong> hsl(30, 54%, 90%)</li>
+    <li><strong>Stone 150:</strong> hsl(30, 18%, 87%)</li>
+    <li><strong>Stone 600:</strong> hsl(30, 10%, 34%)</li>
+    <li><strong>Stone 900:</strong> hsl(24, 5%, 18%)</li>
+    <li><strong>Brown 800:</strong> hsl(14, 45%, 36%)</li>
+    <li><strong>Rose 800:</strong> hsl(332, 51%, 32%)</li>
+    <li><strong>Rose 50:</strong> hsl(330, 100%, 98%)</li>
+</ul>
+
+<h3>Typography</h3>
+<ul>
+    <li><strong>Body Text Size:</strong> 16px</li>
+    <li><strong>Primary Font:</strong> Young Serif (headings) - Weight: 400</li>
+    <li><strong>Secondary Font:</strong> Outfit (body text) - Weights: 400, 600, 700</li>
+</ul>
+
+<h2>4. Step-by-Step Building Guide</h2>
+
+<h3>STEP 1: Plan Your HTML Structure</h3>
+<p><strong>Before writing any code, examine the design files in the /design folder.</strong></p>
+<p>Look at both mobile and desktop designs. Identify:</p>
+<ul>
+    <li>Where the header/navigation is</li>
+    <li>Recipe image placement</li>
+    <li>Recipe title and description</li>
+    <li>Different sections (prep time, ingredients, instructions, nutrition)</li>
+    <li>How the layout changes on mobile vs desktop</li>
+</ul>
+<p><strong>Pro Tip:</strong> Sketch the layout on paper first or create a simple wireframe. This helps you understand the structure before coding.</p>
+
+<h3>STEP 2: Create the Basic HTML Structure</h3>
+<p>Create a semantic HTML structure. Start with this template:</p>
+<pre>
+&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Recipe - Simple Omelette&lt;/title&gt;
+    &lt;link rel="stylesheet" href="style.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;main&gt;
+        &lt;!-- Your recipe content goes here --&gt;
+    &lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre>
+
+<p><strong>Key Elements to Include:</strong></p>
+<ul>
+    <li>&lt;header&gt; - For the hero image</li>
+    <li>&lt;h1&gt; - Recipe title</li>
+    <li>&lt;article&gt; - Main recipe content</li>
+    <li>&lt;section&gt; - For different recipe sections (prep, ingredients, instructions)</li>
+    <li>&lt;ul&gt; or &lt;ol&gt; - For lists of ingredients and steps</li>
+    <li>&lt;table&gt; - For nutrition information (if included)</li>
+</ul>
+
+<p><strong>IMPORTANT:</strong> Use semantic HTML elements! They are not just for style - they help search engines and screen readers understand your content. Use &lt;header&gt;, &lt;nav&gt;, &lt;section&gt;, &lt;article&gt;, and &lt;footer&gt; appropriately.</p>
+
+<h3>STEP 3: Add Your Recipe Content</h3>
+<p>Fill in the semantic structure with actual recipe content. Here's what a typical recipe page includes:</p>
+
+<p><strong>1. Hero Image Section:</strong></p>
+<pre>
+&lt;header&gt;
+    &lt;img src="/assets/images/image-omelette.jpeg" alt="Simple omelette on a plate"&gt;
+&lt;/header&gt;
+</pre>
+
+<p><strong>2. Recipe Title & Description:</strong></p>
+<pre>
+&lt;h1&gt;Simple Omelette Recipe&lt;/h1&gt;
+&lt;p&gt;An easy and quick dish, perfect for any meal. This classic omelette combines beaten eggs cooked to perfection...&lt;/p&gt;
+</pre>
+
+<p><strong>3. Preparation Information (Timing):</strong></p>
+<pre>
+&lt;section&gt;
+    &lt;h3&gt;Preparation time&lt;/h3&gt;
+    &lt;ul&gt;
+        &lt;li&gt;&lt;strong&gt;Total:&lt;/strong&gt; Approximately 10 minutes&lt;/li&gt;
+        &lt;li&gt;&lt;strong&gt;Preparation:&lt;/strong&gt; 5 minutes&lt;/li&gt;
+        &lt;li&gt;&lt;strong&gt;Cooking:&lt;/strong&gt; 5 minutes&lt;/li&gt;
+    &lt;/ul&gt;
+&lt;/section&gt;
+</pre>
+
+<p><strong>4. Ingredients List:</strong></p>
+<pre>
+&lt;section&gt;
+    &lt;h3&gt;Ingredients&lt;/h3&gt;
+    &lt;ul&gt;
+        &lt;li&gt;2 large eggs&lt;/li&gt;
+        &lt;li&gt;Butter&lt;/li&gt;
+        &lt;li&gt;Salt and pepper to taste&lt;/li&gt;
+        &lt;!-- Add more ingredients --&gt;
+    &lt;/ul&gt;
+&lt;/section&gt;
+</pre>
+
+<p><strong>5. Instructions:</strong></p>
+<pre>
+&lt;section&gt;
+    &lt;h3&gt;Instructions&lt;/h3&gt;
+    &lt;ol&gt;
+        &lt;li&gt;Break the eggs into a bowl...&lt;/li&gt;
+        &lt;li&gt;Add salt and pepper...&lt;/li&gt;
+        &lt;!-- Add more steps --&gt;
+    &lt;/ol&gt;
+&lt;/section&gt;
+</pre>
+
+<p><strong>Pro Tip:</strong> Look at the design files to see what sections are included in YOUR specific recipe. Some might have nutrition info, others might have tips or variations.</p>
+
+<h3>STEP 4: Setup Your CSS File</h3>
+<p>Create a new file called <strong>style.css</strong> in your project folder (same level as recipe.html).</p>
+<p>You will add CSS styling LATER. For now, focus on getting all your HTML correct!</p>
+
+<h3>STEP 5: Style Individual Sections</h3>
+<p>Once your HTML is complete, you will add CSS styling. Work through your design file section by section, and style each part. This will be done in a future lesson!</p>
+
+<h3>STEP 6: Test Responsiveness</h3>
+<p>Make sure your page works on different screen sizes:</p>
+<ul>
+    <li>Open your page in a browser</li>
+    <li>Press F12 to open Developer Tools</li>
+    <li>Click the device toggle icon (top left)</li>
+    <li>Test at mobile (375px), tablet (768px), and desktop (1440px) sizes</li>
+    <li>Adjust CSS breakpoints as needed</li>
+</ul>
+
+<p><strong>IMPORTANT:</strong> Test the full range of screen sizes from 320px to large screens. Your page should look good at all sizes, not just the design breakpoints.</p>
+
+<h3>STEP 7: Polish and Refine</h3>
+<p>Now that the layout is done, refine the details:</p>
+<ul>
+    <li><strong>Spacing:</strong> Adjust margins and padding to match the design</li>
+    <li><strong>Typography:</strong> Verify font sizes, weights, and line-heights</li>
+    <li><strong>Colors:</strong> Double-check all colors match the style guide</li>
+    <li><strong>Hover Effects:</strong> Add subtle hover effects to interactive elements</li>
+    <li><strong>Accessibility:</strong> Ensure all images have alt text, colors have good contrast</li>
+</ul>
+
+<p><strong>Pro Tip:</strong> Use the browser's inspect tool to compare your design with the original. Look at spacing, colors, and alignment carefully.</p>
+
+<h2>5. Useful Code Snippets & Patterns</h2>
+
+<h3>How to Link Assets</h3>
+<p><strong>Linking an image:</strong></p>
+<pre>
+&lt;img src="/assets/images/image-omelette.jpeg" alt="Descriptive text here"&gt;
+</pre>
+
+<p><strong>Linking fonts in CSS:</strong></p>
+<pre>
+@font-face {
+    font-family: 'Outfit';
+    src: url('/assets/fonts/outfit/Outfit-Regular.woff2') format('woff2');
+    font-weight: 400;
+}
+
+@font-face {
+    font-family: 'Outfit';
+    src: url('/assets/fonts/outfit/Outfit-Bold.woff2') format('woff2');
+    font-weight: 700;
+}
+</pre>
+
+<h3>Using the Colors</h3>
+<p><strong>In your CSS, use HSL color values:</strong></p>
+<pre>
+/* From the style guide */
+color: hsl(24, 5%, 18%);              /* Stone 900 - dark text */
+background: hsl(330, 100%, 98%);      /* Rose 50 - light bg */
+border-color: hsl(30, 18%, 87%);      /* Stone 150 - light border */
+accent-color: hsl(14, 45%, 36%);      /* Brown 800 - accent */
+</pre>
+
+<h3>Responsive Font Sizes</h3>
+<p><strong>Scale typography responsively:</strong></p>
+<pre>
+h1 {
+    font-family: 'Young Serif', serif;
+    font-size: 24px;
+}
+
+@media (min-width: 768px) {
+    h1 {
+        font-size: 32px;
+    }
+}
+
+@media (min-width: 1440px) {
+    h1 {
+        font-size: 48px;
+    }
+}
+</pre>
+
+<h3>Creating Divider Lines (for sections)</h3>
+<pre>
+section {
+    padding: 20px 0;
+    border-bottom: 1px solid hsl(30, 18%, 87%);
+}
+
+section:last-child {
+    border-bottom: none;
+}
+</pre>
+
+<h3>Table Styling for Nutrition Info</h3>
+<pre>
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+th, td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid hsl(30, 18%, 87%);
+}
+
+th {
+    font-weight: 700;
+    color: hsl(14, 45%, 36%);
+    font-family: 'Young Serif', serif;
+}
+</pre>
+
+<h2>6. Common Mistakes to Avoid</h2>
+
+<h3>Mistake 1: Not Using Semantic HTML</h3>
+<p><strong>Wrong:</strong></p>
+<pre>
+&lt;div class="recipe-section"&gt;
+    &lt;div class="recipe-title"&gt;Ingredients&lt;/div&gt;
+&lt;/div&gt;
+</pre>
+<p><strong>Correct:</strong></p>
+<pre>
+&lt;section&gt;
+    &lt;h2&gt;Ingredients&lt;/h2&gt;
+&lt;/section&gt;
+</pre>
+
+<h3>Mistake 2: Forgetting the Viewport Meta Tag</h3>
+<p>Always include this in your &lt;head&gt; for responsive design:</p>
+<pre>
+&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+</pre>
+
+<h3>Mistake 3: Wrong Image Paths</h3>
+<p><strong>Wrong:</strong></p>
+<pre>
+&lt;img src="assets/images/image-omelette.jpeg"&gt;
+</pre>
+<p><strong>Correct (with leading slash):</strong></p>
+<pre>
+&lt;img src="/assets/images/image-omelette.jpeg"&gt;
+</pre>
+
+<h3>Mistake 4: Missing Alt Text on Images</h3>
+<p><strong>Wrong:</strong></p>
+<pre>
+&lt;img src="/assets/images/image-omelette.jpeg"&gt;
+</pre>
+<p><strong>Correct:</strong></p>
+<pre>
+&lt;img src="/assets/images/image-omelette.jpeg" alt="A fluffy omelette served on a white plate"&gt;
+</pre>
+
+<h3>Mistake 5: Not Testing Responsiveness</h3>
+<p>Always test your page at different screen sizes. Use browser DevTools to check mobile, tablet, and desktop views.</p>
+
+<h3>Mistake 6: Hardcoding Colors Instead of Using CSS Variables</h3>
+<p><strong>Better approach with CSS Variables:</strong></p>
+<pre>
+:root {
+    --color-brown: hsl(14, 45%, 36%);
+    --color-stone-900: hsl(24, 5%, 18%);
+    --color-stone-150: hsl(30, 18%, 87%);
+}
+
+h1 {
+    color: var(--color-stone-900);
+}
+
+section h2 {
+    color: var(--color-brown);
+}
+</pre>
+
+<h2>7. Project Completion Checklist</h2>
+
+<ul>
+    <li>HTML is semantic and well-structured</li>
+    <li>All images are linked and displaying correctly</li>
+    <li>Fonts are imported and displaying correctly</li>
+    <li>All colors match the style guide</li>
+    <li>Page is responsive (tested at 375px and 1440px)</li>
+    <li>All images have descriptive alt text</li>
+    <li>No broken links or missing assets</li>
+    <li>CSS is organized and commented</li>
+    <li>Page layout matches the design mockups</li>
+    <li>Typography sizes and weights match the design</li>
+    <li>Spacing (margins/padding) matches the design</li>
+    <li>The page works across different browsers</li>
+    <li>No console errors or warnings</li>
+</ul>
+
+<h2>8. Resources & References</h2>
+
+<h3>Documentation to Review</h3>
+<ul>
+    <li><strong>style-guide.md</strong> - Color palette, typography, and sizing specs</li>
+    <li><strong>design/</strong> folder - Visual reference for mobile and desktop layouts</li>
+</ul>
+
+<h3>Learning Resources</h3>
+<ul>
+    <li>MDN: HTML Reference - https://developer.mozilla.org/en-US/docs/Web/HTML/</li>
+    <li>MDN: CSS Reference - https://developer.mozilla.org/en-US/docs/Web/CSS/</li>
+    <li>W3Schools: HTML Tutorial - https://www.w3schools.com/html/</li>
+    <li>W3Schools: CSS Tutorial - https://www.w3schools.com/css/</li>
+</ul>
+
+<h3>Helpful Tools</h3>
+<ul>
+    <li><strong>Browser DevTools:</strong> Press F12 to inspect elements and test responsiveness</li>
+    <li><strong>Color picker:</strong> Use DevTools to verify colors match the style guide</li>
+    <li><strong>Validator:</strong> Check your HTML at validator.w3.org</li>
+</ul>
+
+<h2>9. Pro Tips for Success</h2>
+
+<p><strong>Start Simple, Build Complex:</strong> Get the basic structure working first, then add styling gradually. Do not try to make everything perfect immediately.</p>
+
+<p><strong>Use the Design Files:</strong> Keep the design images open in another window while you code. Frequently compare your progress to the target design.</p>
+
+<p><strong>Test Early and Often:</strong> Test in the browser frequently, not just at the end. This helps you catch issues early.</p>
+
+<p><strong>Mobile First:</strong> Code the mobile layout first, then use media queries to enhance it for larger screens.</p>
+
+<p><strong>Organize Your CSS:</strong> Group related styles together. Comment your sections. Keep it readable and maintainable.</p>
+
+<p><strong>Ask for Help:</strong> If you get stuck, ask your instructor or classmates. Explaining what does not work helps you understand the problem better.</p>
+
+<p><strong>Inspect the Original:</strong> Use browser DevTools to inspect the design and see exact measurements, spacing, and colors.</p>
+
+<h2>Summary: What You Are Building</h2>
+
+<p>You are creating a <strong>responsive recipe page</strong> that:</p>
+<ul>
+    <li>Uses semantic HTML for proper structure</li>
+    <li>Displays a recipe with all key information (prep time, ingredients, instructions)</li>
+    <li>Looks great on mobile (375px) and desktop (1440px)</li>
+    <li>Uses custom fonts (Young Serif and Outfit)</li>
+    <li>Follows a specific color palette</li>
+    <li>Matches a professional design mockup</li>
+</ul>
+
+<p><strong>Follow the steps in order, test frequently, and refer back to the style guide and design files often. Good luck!</strong></p>
+
+<hr>
+
+<p>Remember: The goal is not just to make it look right, but to understand <strong>why</strong> each HTML element and CSS property is used.</p>
+<p>Happy coding!</p>
+
+</body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recipe Page - Student Guide</title>
+</head>
+<body>
+        <h1>🍳 Recipe Page - Complete Student Guide</h1>
+
+        <div class="intro">
+            <h3>Project Overview</h3>
+            <p>Welcome! In this project, you will build a <strong>Recipe Page</strong> using HTML and CSS. This is a Frontend Mentor challenge that will help you practice structuring semantic HTML and creating responsive, visually appealing layouts. You'll be given a design to follow and assets to use.</p>
+        </div>
+
+        <!-- PROJECT UNDERSTANDING -->
+        <div class="section">
+            <h2>1. Understanding the Project</h2>
+            <p>Your task is to:</p>
+            <ul>
+                <li>Create an HTML file that displays a recipe page</li>
+                <li>Style it with CSS to match the design provided</li>
+                <li>Make it responsive for different screen sizes (mobile: 375px, desktop: 1440px)</li>
+                <li>Use the provided assets (images, fonts) from the project folder</li>
+            </ul>
+
+            <p style="margin-top: 15px;"><strong>What You'll Learn:</strong></p>
+            <ul>
+                <li>Semantic HTML structure</li>
+                <li>CSS Flexbox and Grid layouts</li>
+                <li>Responsive design principles</li>
+                <li>Working with web fonts</li>
+                <li>Color theory and design implementation</li>
+            </ul>
+        </div>
+
+        <!-- FOLDER STRUCTURE -->
+        <div class="section">
+            <h2>2. Understanding the Folder Structure</h2>
+            <p>Before you start coding, it's important to understand where all the project files are located:</p>
+
+            <div class="folder-structure">
+                <code>recipe-page-main/
+├── index.html              <span style="color: #666;"># Starting template (optional)</span>
+├── recipe.html             <span style="color: #666;"># Main file - your recipe page</span>
+├── style-guide.md          <span style="color: #666;"># Colors, fonts, sizes reference</span>
+├── STUDENT_GUIDE.html      <span style="color: #666;"># This guide!</span>
+│
+├── assets/                 <span style="color: #666;"># All images and fonts</span>
+│   ├── images/
+│   │   ├── image-omelette.jpeg
+│   │   └── (other recipe images)
+│   │
+│   └── fonts/
+│       ├── outfit/         <span style="color: #666;"># Sans-serif font family</span>
+│       │   └── [font files]
+│       │
+│       └── young-serif/    <span style="color: #666;"># Serif font family</span>
+│           └── [font files]
+│
+└── design/                 <span style="color: #666;"># Design mockups to follow</span>
+    ├── mobile-design.jpg
+    └── desktop-design.jpg
+                </code>
+            </div>
+
+            <h3>📁 What Each Folder Contains:</h3>
+            <table>
+                <tr>
+                    <th>Folder/File</th>
+                    <th>Purpose</th>
+                    <th>What You Do With It</th>
+                </tr>
+                <tr>
+                    <td><strong>assets/images/</strong></td>
+                    <td>All recipe images (omelette, etc.)</td>
+                    <td>Link these in your HTML using &lt;img&gt; tags</td>
+                </tr>
+                <tr>
+                    <td><strong>assets/fonts/</strong></td>
+                    <td>Custom font files (Outfit, Young Serif)</td>
+                    <td>Load these in your CSS using @font-face</td>
+                </tr>
+                <tr>
+                    <td><strong>design/</strong></td>
+                    <td>JPG mockups of the final design</td>
+                    <td>Reference these to see what your page should look like</td>
+                </tr>
+                <tr>
+                    <td><strong>style-guide.md</strong></td>
+                    <td>Colors, fonts, and sizing specifications</td>
+                    <td>Use these values directly in your CSS</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- DESIGN SPECIFICATIONS -->
+        <div class="section">
+            <h2>3. Design Specifications</h2>
+
+            <h3>📱 Responsive Breakpoints</h3>
+            <p>Your design must work responsively. Here are the key screen sizes:</p>
+            <ul>
+                <li><strong>Mobile:</strong> 375px width</li>
+                <li><strong>Desktop:</strong> 1440px width</li>
+                <li><strong>Test full range:</strong> 320px to large screens for accessibility</li>
+            </ul>
+
+            <h3>🎨 Color Palette</h3>
+            <p>Use these exact colors from the style guide:</p>
+
+            <div class="color-palette">
+                <div style="background-color: white; border: 2px solid #ddd;">
+                    <div style="width: 100%; height: 60px; background-color: white; border: 1px solid #999;"></div>
+                    <div class="color-name">
+                        <strong>White</strong><br>
+                        hsl(0, 0%, 100%)
+                    </div>
+                </div>
+                <div style="background-color: hsl(30, 54%, 90%);">
+                    <div style="width: 100%; height: 60px; background-color: hsl(30, 54%, 90%);"></div>
+                    <div class="color-name" style="color: #333;">
+                        <strong>Stone 100</strong><br>
+                        hsl(30, 54%, 90%)
+                    </div>
+                </div>
+                <div style="background-color: hsl(30, 18%, 87%);">
+                    <div style="width: 100%; height: 60px; background-color: hsl(30, 18%, 87%);"></div>
+                    <div class="color-name" style="color: #333;">
+                        <strong>Stone 150</strong><br>
+                        hsl(30, 18%, 87%)
+                    </div>
+                </div>
+                <div style="background-color: hsl(30, 10%, 34%);">
+                    <div style="width: 100%; height: 60px; background-color: hsl(30, 10%, 34%);"></div>
+                    <div class="color-name">
+                        <strong>Stone 600</strong><br>
+                        hsl(30, 10%, 34%)
+                    </div>
+                </div>
+                <div style="background-color: hsl(24, 5%, 18%);">
+                    <div style="width: 100%; height: 60px; background-color: hsl(24, 5%, 18%);"></div>
+                    <div class="color-name">
+                        <strong>Stone 900</strong><br>
+                        hsl(24, 5%, 18%)
+                    </div>
+                </div>
+                <div style="background-color: hsl(14, 45%, 36%);">
+                    <div style="width: 100%; height: 60px; background-color: hsl(14, 45%, 36%);"></div>
+                    <div class="color-name">
+                        <strong>Brown 800</strong><br>
+                        hsl(14, 45%, 36%)
+                    </div>
+                </div>
+                <div style="background-color: hsl(332, 51%, 32%);">
+                    <div style="width: 100%; height: 60px; background-color: hsl(332, 51%, 32%);"></div>
+                    <div class="color-name">
+                        <strong>Rose 800</strong><br>
+                        hsl(332, 51%, 32%)
+                    </div>
+                </div>
+                <div style="background-color: hsl(330, 100%, 98%);">
+                    <div style="width: 100%; height: 60px; background-color: hsl(330, 100%, 98%);"></div>
+                    <div class="color-name" style="color: #333;">
+                        <strong>Rose 50</strong><br>
+                        hsl(330, 100%, 98%)
+                    </div>
+                </div>
+            </div>
+
+            <h3>🔤 Typography</h3>
+            <ul>
+                <li><strong>Body Text Size:</strong> 16px</li>
+                <li><strong>Primary Font:</strong> Young Serif (headings) - Weight: 400</li>
+                <li><strong>Secondary Font:</strong> Outfit (body text) - Weights: 400, 600, 700</li>
+            </ul>
+        </div>
+
+        <!-- STEP-BY-STEP GUIDE -->
+        <div class="section">
+            <h2>4. Step-by-Step Building Guide</h2>
+
+            <!-- STEP 1 -->
+            <div class="step">
+                <h4>📋 STEP 1: Plan Your HTML Structure</h4>
+                <p><strong>Before writing any code, examine the design files in the /design folder.</strong></p>
+                <p>Look at both mobile and desktop designs. Identify:</p>
+                <ul>
+                    <li>Where the header/navigation is</li>
+                    <li>Recipe image placement</li>
+                    <li>Recipe title and description</li>
+                    <li>Different sections (prep time, ingredients, instructions, nutrition)</li>
+                    <li>How the layout changes on mobile vs desktop</li>
+                </ul>
+                <div class="tip">
+                    <strong>💡 Pro Tip:</strong> Sketch the layout on paper first or create a simple wireframe. This helps you understand the structure before coding.
+                </div>
+            </div>
+
+            <!-- STEP 2 -->
+            <div class="step">
+                <h4>🏗️ STEP 2: Create the Basic HTML Structure</h4>
+                <p>Create a semantic HTML structure. Start with this template:</p>
+                <div class="code-block">
+&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Recipe - Simple Omelette&lt;/title&gt;
+    &lt;link rel="stylesheet" href="style.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;main&gt;
+        &lt;!-- Your recipe content goes here --&gt;
+    &lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+                </div>
+
+                <p><strong>Key Elements to Include:</strong></p>
+                <ul>
+                    <li><code>&lt;header&gt;</code> - For the hero image</li>
+                    <li><code>&lt;h1&gt;</code> - Recipe title</li>
+                    <li><code>&lt;article&gt;</code> - Main recipe content</li>
+                    <li><code>&lt;section&gt;</code> - For different recipe sections (prep, ingredients, instructions)</li>
+                    <li><code>&lt;ul&gt;</code> or <code>&lt;ol&gt;</code> - For lists of ingredients and steps</li>
+                    <li><code>&lt;table&gt;</code> - For nutrition information (if included)</li>
+                </ul>
+
+                <div class="important">
+                    <strong>⚠️ Important:</strong> Use semantic HTML elements! They're not just for style - they help search engines and screen readers understand your content. Use &lt;header&gt;, &lt;nav&gt;, &lt;section&gt;, &lt;article&gt;, and &lt;footer&gt; appropriately.
+                </div>
+            </div>
+
+            <!-- STEP 3 -->
+            <div class="step">
+                <h4>🖼️ STEP 3: Add Your Recipe Content</h4>
+                <p>Fill in the semantic structure with actual recipe content. Here's what a typical recipe page includes:</p>
+
+                <p><strong>1. Hero Image Section:</strong></p>
+                <div class="code-block">
+&lt;header&gt;
+    &lt;img src="/assets/images/image-omelette.jpeg" alt="Simple omelette on a plate"&gt;
+&lt;/header&gt;
+                </div>
+
+                <p><strong>2. Recipe Title & Description:</strong></p>
+                <div class="code-block">
+&lt;h1&gt;Simple Omelette Recipe&lt;/h1&gt;
+&lt;p&gt;An easy and quick dish, perfect for any meal. This classic omelette combines beaten eggs cooked to perfection...&lt;/p&gt;
+                </div>
+
+                <p><strong>3. Preparation Information (Timing):</strong></p>
+                <div class="code-block">
+&lt;section&gt;
+    &lt;h3&gt;Preparation time&lt;/h3&gt;
+    &lt;ul&gt;
+        &lt;li&gt;&lt;strong&gt;Total:&lt;/strong&gt; Approximately 10 minutes&lt;/li&gt;
+        &lt;li&gt;&lt;strong&gt;Preparation:&lt;/strong&gt; 5 minutes&lt;/li&gt;
+        &lt;li&gt;&lt;strong&gt;Cooking:&lt;/strong&gt; 5 minutes&lt;/li&gt;
+    &lt;/ul&gt;
+&lt;/section&gt;
+                </div>
+
+                <p><strong>4. Ingredients List:</strong></p>
+                <div class="code-block">
+&lt;section&gt;
+    &lt;h3&gt;Ingredients&lt;/h3&gt;
+    &lt;ul&gt;
+        &lt;li&gt;2 large eggs&lt;/li&gt;
+        &lt;li&gt;Butter&lt;/li&gt;
+        &lt;li&gt;Salt and pepper to taste&lt;/li&gt;
+        &lt;!-- Add more ingredients --&gt;
+    &lt;/ul&gt;
+&lt;/section&gt;
+                </div>
+
+                <p><strong>5. Instructions:</strong></p>
+                <div class="code-block">
+&lt;section&gt;
+    &lt;h3&gt;Instructions&lt;/h3&gt;
+    &lt;ol&gt;
+        &lt;li&gt;Break the eggs into a bowl...&lt;/li&gt;
+        &lt;li&gt;Add salt and pepper...&lt;/li&gt;
+        &lt;!-- Add more steps --&gt;
+    &lt;/ol&gt;
+&lt;/section&gt;
+                </div>
+
+                <div class="tip">
+                    <strong>💡 Pro Tip:</strong> Look at the design files to see what sections are included in YOUR specific recipe. Some might have nutrition info, others might have tips or variations.
+                </div>
+            </div>
+
+            <!-- STEP 4 -->
+            <div class="step">
+                <h4>🎨 STEP 4: Setup Your CSS File</h4>
+                <p>Create a new file called <code>style.css</code> in your project folder (same level as recipe.html).</p>
+
+                <p><strong>Start with these base styles:</strong></p>
+                <div class="code-block">
+/* Import fonts */
+@font-face {
+    font-family: 'Young Serif';
+    src: url('/assets/fonts/young-serif/YoungSerif-Regular.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Outfit';
+    src: url('/assets/fonts/outfit/Outfit-Regular.woff2') format('woff2');
+}
+
+/* Reset and base styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    background-color: hsl(0, 0%, 100%);
+    color: hsl(30, 10%, 34%);
+}
+
+h1, h2, h3 {
+    font-family: 'Young Serif', serif;
+    color: hsl(24, 5%, 18%);
+}
+
+main {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 12px;
+}
+                </div>
+
+                <p><strong>Add responsive layout with media queries:</strong></p>
+                <div class="code-block">
+/* Mobile styles */
+@media (max-width: 375px) {
+    main {
+        padding: 16px;
+    }
+    h1 {
+        font-size: 24px;
+    }
+}
+
+/* Desktop styles */
+@media (min-width: 1440px) {
+    main {
+        max-width: 900px;
+    }
+    h1 {
+        font-size: 36px;
+    }
+}
+                </div>
+            </div>
+
+            <!-- STEP 5 -->
+            <div class="step">
+                <h4>✨ STEP 5: Style Individual Sections</h4>
+                <p>Work through your design file section by section, and style each part:</p>
+
+                <p><strong>Example: Styling the preparation time section:</strong></p>
+                <div class="code-block">
+section {
+    margin: 30px 0;
+    padding: 20px;
+}
+
+section h3 {
+    font-size: 28px;
+    margin-bottom: 15px;
+    color: hsl(14, 45%, 36%);
+}
+
+section ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+section li {
+    padding: 8px 0;
+    padding-left: 25px;
+    position: relative;
+}
+
+section li:before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    color: hsl(14, 45%, 36%);
+}
+                </div>
+
+                <p><strong>Example: Styling different section backgrounds:</strong></p>
+                <div class="code-block">
+.prep-info {
+    background-color: hsl(330, 100%, 98%);
+    border-radius: 8px;
+}
+
+.nutrition-info {
+    border-top: 2px solid hsl(30, 18%, 87%);
+}
+                </div>
+            </div>
+
+            <!-- STEP 6 -->
+            <div class="step">
+                <h4>📱 STEP 6: Test Responsiveness</h4>
+                <p>Make sure your page works on different screen sizes:</p>
+                <ul>
+                    <li>Open your page in a browser</li>
+                    <li>Press <code>F12</code> to open Developer Tools</li>
+                    <li>Click the device toggle icon (top left)</li>
+                    <li>Test at mobile (375px), tablet (768px), and desktop (1440px) sizes</li>
+                    <li>Adjust CSS breakpoints as needed</li>
+                </ul>
+
+                <div class="important">
+                    <strong>⚠️ Important:</strong> Test the full range of screen sizes from 320px to large screens. Your page should look good at all sizes, not just the design breakpoints.
+                </div>
+            </div>
+
+            <!-- STEP 7 -->
+            <div class="step">
+                <h4>✅ STEP 7: Polish and Refine</h4>
+                <p>Now that the layout is done, refine the details:</p>
+                <ul>
+                    <li><strong>Spacing:</strong> Adjust margins and padding to match the design</li>
+                    <li><strong>Typography:</strong> Verify font sizes, weights, and line-heights</li>
+                    <li><strong>Colors:</strong> Double-check all colors match the style guide</li>
+                    <li><strong>Hover Effects:</strong> Add subtle hover effects to interactive elements</li>
+                    <li><strong>Accessibility:</strong> Ensure all images have alt text, colors have good contrast</li>
+                </ul>
+
+                <div class="tip">
+                    <strong>💡 Pro Tip:</strong> Use the browser's inspect tool to compare your design with the original. Look at spacing, colors, and alignment carefully.
+                </div>
+            </div>
+        </div>
+
+        <!-- USEFUL CODE SNIPPETS -->
+        <div class="section">
+            <h2>5. Useful Code Snippets & Patterns</h2>
+
+            <h3>📌 How to Link Assets</h3>
+            <p><strong>Linking an image:</strong></p>
+            <div class="code-block">
+&lt;img src="/assets/images/image-omelette.jpeg" alt="Descriptive text here"&gt;
+            </div>
+
+            <p><strong>Linking fonts in CSS:</strong></p>
+            <div class="code-block">
+@font-face {
+    font-family: 'Outfit';
+    src: url('/assets/fonts/outfit/Outfit-Regular.woff2') format('woff2');
+    font-weight: 400;
+}
+
+@font-face {
+    font-family: 'Outfit';
+    src: url('/assets/fonts/outfit/Outfit-Bold.woff2') format('woff2');
+    font-weight: 700;
+}
+            </div>
+
+            <h3>📌 Using the Colors</h3>
+            <p><strong>In your CSS, use HSL color values:</strong></p>
+            <div class="code-block">
+/* From the style guide */
+color: hsl(24, 5%, 18%);              /* Stone 900 - dark text */
+background: hsl(330, 100%, 98%);      /* Rose 50 - light bg */
+border-color: hsl(30, 18%, 87%);      /* Stone 150 - light border */
+accent-color: hsl(14, 45%, 36%);      /* Brown 800 - accent */
+            </div>
+
+            <h3>📌 Responsive Font Sizes</h3>
+            <p><strong>Scale typography responsively:</strong></p>
+            <div class="code-block">
+h1 {
+    font-family: 'Young Serif', serif;
+    font-size: 24px;
+}
+
+@media (min-width: 768px) {
+    h1 {
+        font-size: 32px;
+    }
+}
+
+@media (min-width: 1440px) {
+    h1 {
+        font-size: 48px;
+    }
+}
+            </div>
+
+            <h3>📌 Creating Divider Lines (for sections)</h3>
+            <div class="code-block">
+section {
+    padding: 20px 0;
+    border-bottom: 1px solid hsl(30, 18%, 87%);
+}
+
+section:last-child {
+    border-bottom: none;
+}
+            </div>
+
+            <h3>📌 Table Styling for Nutrition Info</h3>
+            <div class="code-block">
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+th, td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid hsl(30, 18%, 87%);
+}
+
+th {
+    font-weight: 700;
+    color: hsl(14, 45%, 36%);
+    font-family: 'Young Serif', serif;
+}
+            </div>
+        </div>
+
+        <!-- COMMON MISTAKES -->
+        <div class="section">
+            <h2>6. Common Mistakes to Avoid</h2>
+
+            <h3>❌ Mistake 1: Not Using Semantic HTML</h3>
+            <p><strong>Wrong:</strong></p>
+            <div class="code-block">
+&lt;div class="recipe-section"&gt;
+    &lt;div class="recipe-title"&gt;Ingredients&lt;/div&gt;
+&lt;/div&gt;
+            </div>
+            <p><strong>Correct:</strong></p>
+            <div class="code-block">
+&lt;section&gt;
+    &lt;h2&gt;Ingredients&lt;/h2&gt;
+&lt;/section&gt;
+            </div>
+
+            <h3>❌ Mistake 2: Forgetting the Viewport Meta Tag</h3>
+            <p>Always include this in your &lt;head&gt; for responsive design:</p>
+            <div class="code-block">
+&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+            </div>
+
+            <h3>❌ Mistake 3: Wrong Image Paths</h3>
+            <p><strong>Wrong:</strong></p>
+            <div class="code-block">
+&lt;img src="assets/images/image-omelette.jpeg"&gt;
+            </div>
+            <p><strong>Correct (with leading slash):</strong></p>
+            <div class="code-block">
+&lt;img src="/assets/images/image-omelette.jpeg"&gt;
+            </div>
+
+            <h3>❌ Mistake 4: Missing Alt Text on Images</h3>
+            <p><strong>Wrong:</strong></p>
+            <div class="code-block">
+&lt;img src="/assets/images/image-omelette.jpeg"&gt;
+            </div>
+            <p><strong>Correct:</strong></p>
+            <div class="code-block">
+&lt;img src="/assets/images/image-omelette.jpeg" alt="A fluffy omelette served on a white plate"&gt;
+            </div>
+
+            <h3>❌ Mistake 5: Not Testing Responsiveness</h3>
+            <p>Always test your page at different screen sizes. Use browser DevTools to check mobile, tablet, and desktop views.</p>
+
+            <h3>❌ Mistake 6: Hardcoding Colors Instead of Using Variables</h3>
+            <p><strong>Better approach with CSS Variables:</strong></p>
+            <div class="code-block">
+:root {
+    --color-brown: hsl(14, 45%, 36%);
+    --color-stone-900: hsl(24, 5%, 18%);
+    --color-stone-150: hsl(30, 18%, 87%);
+}
+
+h1 {
+    color: var(--color-stone-900);
+}
+
+section h2 {
+    color: var(--color-brown);
+}
+            </div>
+        </div>
+
+        <!-- CHECKLIST -->
+        <div class="section">
+            <h2>7. Project Completion Checklist</h2>
+
+            <ul class="checklist">
+                <li>HTML is semantic and well-structured</li>
+                <li>All images are linked and displaying correctly</li>
+                <li>Fonts are imported and displaying correctly</li>
+                <li>All colors match the style guide</li>
+                <li>Page is responsive (tested at 375px and 1440px)</li>
+                <li>All images have descriptive alt text</li>
+                <li>No broken links or missing assets</li>
+                <li>CSS is organized and commented</li>
+                <li>Page layout matches the design mockups</li>
+                <li>Typography sizes and weights match the design</li>
+                <li>Spacing (margins/padding) matches the design</li>
+                <li>The page works across different browsers</li>
+                <li>No console errors or warnings</li>
+            </ul>
+        </div>
+
+        <!-- RESOURCES -->
+        <div class="section">
+            <h2>8. Resources & References</h2>
+
+            <h3>📚 Documentation to Review</h3>
+            <ul>
+                <li><strong>style-guide.md</strong> - Color palette, typography, and sizing specs</li>
+                <li><strong>design/</strong> folder - Visual reference for mobile and desktop layouts</li>
+            </ul>
+
+            <h3>🎓 Learning Resources</h3>
+            <ul>
+                <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/" target="_blank">MDN: HTML Reference</a></li>
+                <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/" target="_blank">MDN: CSS Reference</a></li>
+                <li><a href="https://www.w3schools.com/html/" target="_blank">W3Schools: HTML Tutorial</a></li>
+                <li><a href="https://www.w3schools.com/css/" target="_blank">W3Schools: CSS Tutorial</a></li>
+            </ul>
+
+            <h3>🛠️ Helpful Tools</h3>
+            <ul>
+                <li><strong>Browser DevTools:</strong> Press F12 to inspect elements and test responsiveness</li>
+                <li><strong>Color picker:</strong> Use DevTools to verify colors match the style guide</li>
+                <li><strong>Validator:</strong> Check your HTML at <a href="https://validator.w3.org/" target="_blank">validator.w3.org</a></li>
+            </ul>
+        </div>
+
+        <!-- FINAL TIPS -->
+        <div class="section">
+            <h2>9. Pro Tips for Success</h2>
+
+            <div class="tip">
+                <strong>💡 Start Simple, Build Complex:</strong> Get the basic structure working first, then add styling gradually. Don't try to make everything perfect immediately.
+            </div>
+
+            <div class="tip">
+                <strong>💡 Use the Design Files:</strong> Keep the design images open in another window while you code. Frequently compare your progress to the target design.
+            </div>
+
+            <div class="tip">
+                <strong>💡 Test Early and Often:</strong> Test in the browser frequently, not just at the end. This helps you catch issues early.
+            </div>
+
+            <div class="tip">
+                <strong>💡 Mobile First:</strong> Code the mobile layout first, then use media queries to enhance it for larger screens.
+            </div>
+
+            <div class="tip">
+                <strong>💡 Organize Your CSS:</strong> Group related styles together. Comment your sections. Keep it readable and maintainable.
+            </div>
+
+            <div class="tip">
+                <strong>💡 Ask for Help:</strong> If you get stuck, ask your instructor or classmates. Explaining what doesn't work helps you understand the problem better.
+            </div>
+
+            <div class="tip">
+                <strong>💡 Inspect the Original:</strong> Use browser DevTools to inspect the design and see exact measurements, spacing, and colors.
+            </div>
+        </div>
+
+        <!-- SUMMARY -->
+        <div class="section" style="background-color: #f0f8ff; padding: 20px; border-radius: 8px; border-left: 5px solid #5a7fb8;">
+            <h2>Summary: What You're Building</h2>
+            <p>You're creating a <strong>responsive recipe page</strong> that:</p>
+            <ul>
+                <li>✓ Uses semantic HTML for proper structure</li>
+                <li>✓ Displays a recipe with all key information (prep time, ingredients, instructions)</li>
+                <li>✓ Looks great on mobile (375px) and desktop (1440px)</li>
+                <li>✓ Uses custom fonts (Young Serif and Outfit)</li>
+                <li>✓ Follows a specific color palette</li>
+                <li>✓ Matches a professional design mockup</li>
+            </ul>
+            <p style="margin-top: 15px;"><strong>Follow the steps in order, test frequently, and refer back to the style guide and design files often. Good luck! 🚀</strong></p>
+        </div>
+
+        <div class="footer">
+            <p>Remember: The goal isn't just to make it look right, but to understand <strong>why</strong> each HTML element and CSS property is used.</p>
+            <p>Happy coding! 💻</p>
+        </div>
+    </div>
+</body>
+</html>
